@@ -14,14 +14,14 @@ console.log("sdsd");
        throw new Error(`HTTP: ${response.status}`);
       }
 
-    let data = await response.json();
+    const data = await response.json();
 
-    setupEl.textContent   = data;
-    punchEl.textContent   = data;
+    setupEl.textContent   = data.part;
+    punchEl.textContent   = data.punchline;
     cardEl.classList.remove('hidden');
 
   } catch (err) {
-    console.log(err);
+    console.error(err);
     '❗️ Something went wrong. Please try again.';
   }
 }
